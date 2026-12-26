@@ -1,11 +1,19 @@
 {
-  "name": "BrowncowCloudPC",
-  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
-  "features": {
-    "ghcr.io/devcontainers/features/desktop-lite:1": {}
-  },
-  "forwardPorts": [6080],
-  "hostRequirements": {
-    "cpus": 4
-  }
+	"name": "BrowncowCloudPC",
+	"image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+	"features": {
+		"ghcr.io/devcontainers/features/desktop-lite:1": {}
+	},
+	"forwardPorts": [6080],
+	"portsAttributes": {
+		"6080": {
+			"label": "Desktop (noVNC)"
+		}
+	},
+	"runArgs": ["--shm-size=1g"],
+	"hostRequirements": {
+		"cpus": 4
+	},
+	"postCreateCommand": "sudo apt-get update && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y xfce4 xfce4-terminal dbus-x11",
+	"postStartCommand": "pkill fluxbox || true; DISPLAY=:1 dbus-launch --exit-with-session startxfce4 >/tmp/xfce.log 2>&1 &"
 }
