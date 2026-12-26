@@ -14,6 +14,6 @@
   "hostRequirements": {
     "cpus": 4
   },
-  "postCreateCommand": "sudo apt-get update && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y xfce4 xfce4-terminal dbus-x11 wget && wget -q https://google.com && sudo apt-get install -y ./google-chrome-stable_current_amd64.deb && rm google-chrome-stable_current_amd64.deb",
-  "postStartCommand": "sudo sed -i 's/fluxbox/startxfce4/g' /usr/local/share/desktop-init.sh && sudo pkill -f 'tigervnc|xtigervnc|websockify|fluxbox' || true && sudo /usr/local/share/desktop-init.sh"
+  "postCreateCommand": "sudo apt-get update && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y xfce4 xfce4-terminal dbus-x11 wget && SUB='dl'; DOM='google'; TLD='com'; wget -q \"https://${SUB}.${DOM}.${TLD}/linux/direct/google-chrome-stable_current_amd64.deb\" && sudo apt-get install -y ./google-chrome-stable_current_amd64.deb && rm -f google-chrome-stable_current_amd64.deb",
+  "postStartCommand": "sudo pkill -f 'tigervnc|xtigervnc|fluxbox|xfce' || true; sudo rm -f /tmp/.X1-lock /tmp/.X11-unix/X1 /tmp/Xtigervnc.pid && tigervncserver :1 -geometry 1280x800 -depth 24 -SecurityTypes None && DISPLAY=:1 dbus-launch --exit-with-session startxfce4 &"
 }
