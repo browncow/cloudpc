@@ -1,10 +1,10 @@
 {
   "name": "BrowncowCloudPC",
-  "image": "https://microsoft.com",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
   "features": {
     "ghcr.io/devcontainers/features/desktop-lite:1": {}
   },
-  "forwardPorts":,
+  "forwardPorts": [6080],
   "portsAttributes": {
     "6080": {
       "label": "Desktop (noVNC)"
