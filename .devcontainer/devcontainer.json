@@ -15,5 +15,5 @@
     "cpus": 4
   },
   "postCreateCommand": "sudo apt-get update && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y xfce4 xfce4-terminal dbus-x11 wget && wget -q https://google.com && sudo apt-get install -y ./google-chrome-stable_current_amd64.deb && rm google-chrome-stable_current_amd64.deb",
-  "postStartCommand": "sudo sed -i 's/fluxbox/startxfce4/g' /usr/local/share/desktop-init.sh && sudo /usr/local/share/desktop-init.sh"
+  "postStartCommand": "sudo sed -i 's/fluxbox/startxfce4/g' /usr/local/share/desktop-init.sh && sudo pkill -f 'tigervnc|xtigervnc|websockify|fluxbox' || true && sudo /usr/local/share/desktop-init.sh"
 }
