@@ -14,6 +14,6 @@
   "hostRequirements": {
     "cpus": 4
   },
-  "postCreateCommand": "sudo apt-get update && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y xfce4 xfce4-terminal dbus-x11 wget && SUB='dl'; DOM='google'; TLD='com'; wget -q \"https://${SUB}.${DOM}.${TLD}/linux/direct/google-chrome-stable_current_amd64.deb\" && sudo apt-get install -y ./google-chrome-stable_current_amd64.deb && rm -f google-chrome-stable_current_amd64.deb",
-  "postStartCommand": "sudo pkill -f 'tigervnc|xtigervnc|fluxbox|xfce' || true; sudo rm -f /tmp/.X1-lock /tmp/.X11-unix/X1 /tmp/Xtigervnc.pid && tigervncserver :1 -geometry 1280x800 -depth 24 -SecurityTypes None && DISPLAY=:1 dbus-launch --exit-with-session startxfce4 &"
+"postCreateCommand": "bash -c 'sudo apt-get update && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y xfce4 xfce4-terminal dbus-x11 wget && SUB=dl; DOM=google; TLD=com; wget https://${SUB}.${DOM}.${TLD}/linux/direct/google-chrome-stable_current_amd64.deb && sudo apt-get install -y ./google-chrome-stable_current_amd64.deb && rm -f google-chrome-stable_current_amd64.deb'",
+"postStartCommand": "sleep 5 && sudo pkill -f 'tigervnc|xtigervnc|websockify|fluxbox|xfce' || true; sudo rm -f /tmp/.X1-lock /tmp/.X11-unix/X1 /tmp/Xtigervnc.pid /tmp/noVNC.pid && tigervncserver :1 -geometry 1280x800 -depth 24 -SecurityTypes None && websockify -D --web=/usr/local/novnc/noVNC-1.6.0/ 6080 localhost:5901 && DISPLAY=:1 dbus-launch --exit-with-session startxfce4 &"
 }
